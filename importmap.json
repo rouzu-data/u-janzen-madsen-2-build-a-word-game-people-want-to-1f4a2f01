@@ -1,0 +1,5 @@
+{
+  "imports": {
+    "word-weave": "./src/main.js"
+  }
+}

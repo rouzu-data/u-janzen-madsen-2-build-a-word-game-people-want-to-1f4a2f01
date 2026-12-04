@@ -1,0 +1,212 @@
+/* WORD WEAVE - Warm Cream Paper Palette */
+/* #F6F1E3 - Warm cream paper */
+/* #C85A32 - Terracotta accent */
+/* #2D6A4F - Forest green accent */
+/* #2C3E50 - Dark navy for headlines */
+/* #5D6D7E - Muted text */
+
+/* Root variables */
+:root {
+  --paper: #F6F1E3;
+  --terracotta: #C85A32;
+  --forest: #2D6A4F;
+  --navy: #2C3E50;
+  --muted: #5D6D7E;
+  --text: #1A1A1A;
+  --accent-gold: #D4A843;
+}
+
+/* Page base */
+body {
+  font-family: 'Georgia', 'Serif', serif, system-ui, -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  margin: 0;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Container */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Word displays */
+.word-display {
+  font-size: 3rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  margin: 20px 0;
+  padding: 10px 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  min-width: 160px;
+  text-align: center;
+}
+
+.word-display.top {
+  border-bottom: 4px solid var(--terracotta);
+  margin-bottom: 5px;
+}
+
+.word-display.bottom {
+  border-top: 4px solid var(--forest);
+  margin-top: 5px;
+}
+
+/* Target words */
+.targets {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.target-box {
+  flex: 1;
+  min-width: 140px;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.target-box .target {
+  color: var(--terracotta);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Hand tiles */
+.hand {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.hand .tile {
+  width: 50px;
+  height: 50px;
+  background: white;
+  border: 2px solid var(--forest);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.hand .tile:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: scale(1.05);
+}
+
+.hand .tile.selected {
+  border-color: var(--terracotta);
+  background: var(--terracotta);
+  color: white;
+}
+
+.hand .tile.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.control-btn {
+  font-family: 'Georgia', Serif, serif;
+  font-size: 1rem;
+  padding: 10px 20px;
+  background: white;
+  border: 2px solid var(--forest);
+  color: var(--navy);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.control-btn:hover {
+  background: var(--forest);
+  color: white;
+}
+
+.control-btn:active {
+  transform: scale(0.98);
+}
+
+.mute-btn #mute-icon {
+  font-size: 1.2rem;
+}
+
+/* How to Play banner */
+.how-to-play {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(246, 241, 227, 0.95);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-to-play.active {
+  display: flex;
+}
+
+.how-to-play .close-btn {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'Georgia', Serif, serif;
+}
+
+.how-to-play h3 {
+  color: var(--navy);
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.how-to-play ol {
+  text-align: left;
+  max-width: 500px;
+  padding-left: 20px;
+}
+
+.how-to-play li {
+  margin-bottom: 12px;
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .word-display { font-size: 2rem; }
+  .targets { flex-direction: column; gap: 15px; }
+  .controls { flex-direction: column; width: 100%; }
+  .control-btn { width: 100%; }
+}

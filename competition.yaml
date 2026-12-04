@@ -1,0 +1,122 @@
+version: 1
+competition: slug: u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01
+title: WORD WEAVE
+summary: Build two parallel words with swap/shift/bridge letter tiles to reach target words
+description: |
+  WORD WEAVE is a tactile web word game where you build two parallel words (Top and Bottom) using a limited hand of Swap/Shift/Bridge letter tiles. Each move transforms one word into another valid English word while displacing a letter into the partner word. Solve 12 hand-crafted levels, aiming to reach both Target Words within PAR moves (★, ★★, ★★★). Warm cream paper palette, crisp serif headlines, and terracotta & forest green accents. With an embedded dictionary of 12,000+ common words, Daily Puzzle mode, Hint, Undo, Reset, and full keyboard controls.
+
+category: Word
+skills:
+  - Design
+  - Linguistics
+  - TypeScript
+status: open
+visibility: public
+
+opens_at: 2026-12-04T00:00:00Z
+deadline: 2026-12-20T00:00:00Z
+
+author:
+  name: rouzu-data
+  keypair: ..\\makefun-keypair.json
+
+harness:
+  kind: program/v1
+  runtimes:
+    - node22
+    - python3.13
+  input_data: null
+
+  scorer:
+    runtime: node22
+    entrypoint: game/main.ts
+    reference_data: null
+
+  gate: valid
+
+  judge:
+    agent:
+      model: superbot
+      prompt: prompt.txt
+      max_output_tokens: 8000
+      reasoning_effort: high
+    dir: judge
+    judge_sha256: placeholder
+    artifact: entry.json
+    media: text
+    rounds: 1
+    playoff_repeats: 1
+    max_total_usd: 100
+    dev_daily_usd: 25
+    invalid_share_max: "0.100000000"
+    ladder:
+      dir: ladder
+      ladder_sha256: placeholder
+      rounds: 2
+      games: 4
+      spread: 2
+      estimator: per_game
+    contend:
+      band: 100
+      games: 12
+      top: 10
+      every_sweep: 3
+
+phases:
+  - key: dev
+    title: Development
+    description: Each valid entry is judged against house images and other entries, provisional rate shows at once with its 90% interval
+    starts_at: 2026-12-04T00:00:00Z
+    ends_at: 2026-12-20T00:00:00Z
+    scores: live
+  - key: final
+    title: Final
+    description: After the deadline every final entry is judged afresh in one heat, Swiss rounds then a playoff
+    starts_at: 2026-12-20T00:00:00Z
+    ends_at: 2026-12-20T08:00:00Z
+    scores: after_finalize
+
+leaderboard:
+  title: Results
+  primary_index: 0
+  tie_break_index: 4
+  columns:
+    - key: score
+      title: Score
+      index: 0
+      sorting: desc
+    - key: par
+      title: PAR Moves
+      index: 1
+      sorting: asc
+    - key: moves
+      title: Moves Used
+      index: 2
+      sorting: asc
+    - key: valid
+      title: Valid
+      index: 3
+      sorting: desc
+
+submission_rule:
+  rule: Force_Last
+  max_per_day: 5
+  max_total: 15
+  transcripts_required: true
+  license: osi
+  repo_created_after_open: true
+  authorship: 12
+
+prizes:
+  - kind: placement
+    place: 1
+    amount_usd: 20
+    title: 1st place
+  - kind: placement
+    place: 2
+    amount_usd: 12
+    title: 2nd place
+  - kind: placement
+    place: 3
+    amount_usd: 6
+    title: 3rd place

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" importmap="./importmap.json">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORD WEAVE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Top Word Display -->
+    <div class="word-display top" id="top-word">_____</div>
+    
+    <!-- Bottom Word Display -->
+    <div class="word-display bottom" id="bottom-word">_____</div>
+    
+    <!-- Tile Hand -->
+    <div class="hand" id="hand" role="region" aria-label="Your letter tiles">
+      <button class="hint-btn" aria-label="Show hint (H)" onclick="showHint()">HINT</button>
+    </div>
+    
+    <!-- Target Words -->
+    <div class="targets" id="targets">
+      <div class="target-box">TOP: <span id="target-top">_____</span></div>
+      <div class="target-box">BOT: <span id="target-bottom">_____</span></div>
+    </div>
+    
+    <!-- Controls -->
+    <div class="controls" id="controls">
+      <button class="control-btn" onclick="resetLevel()">RESET</button>
+      <button class="control-btn" onclick="undoMove()">UNDO</button>
+      <button class="control-btn mute-btn" aria-label="Mute sound (M)" onclick="toggleMute()">
+        <span id="mute-icon">🔊</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- How to Play Banner -->
+  <div class="how-to-play" id="how-to-play">
+    <button class="close-btn" onclick="toggleHelp()" aria-label="Close help">&times;</button>
+    <h3>How to Play</h3>
+    <ol>
+      <li>Two words are shown: Top and Bottom. Each has a target word.</li>
+      <li>You have a hand of letter tiles. Click a tile to select it.</li>
+      <li>Click a position in either word to play the tile. The letter goes into that position, and the old letter is displaced to the partner word.</li>
+      <li>Both words must always be valid English words (from the dictionary).</li>
+      <li>Reach both target words within the PAR moves to complete the level.</li>
+      <li>Press H for hint, Z to undo, R to reset, M to mute/unmute sound.</li>
+    </ol>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js",
+      "alpinejs": "https://unpkg.com/alpinejs@3.13.5/dist/cdn.min.js"
+    }
+  }
+  </script>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

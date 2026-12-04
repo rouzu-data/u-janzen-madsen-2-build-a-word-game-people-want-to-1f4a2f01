@@ -1,0 +1,45 @@
+Word Weave - Competition Rules
+
+## Game Overview
+WORD WEAVE is a web word game where you build two parallel words (Top and Bottom) using a limited hand of letter tiles. Each tile played transforms one word into another valid English word while transferring the displaced letter into the partner word. The goal is to reach both Target Words within the PAR moves for each level.
+
+## Controls
+- **A-Z**: Select or place a letter tile
+- **Enter**: Submit your move
+- **Backspace**: Remove a selected tile or undo the last move
+- **Z**: Undo last move
+- **H**: Show hint (next valid move toward target)
+- **R**: Reset level
+- **D**: Daily Puzzle mode
+
+## Gameplay
+1. Two parallel words are displayed: Top Word and Bottom Word
+2. You have a hand of letter tiles (limited count per level)
+3. Click a tile position, then click a letter tile from your hand to play it
+4. Playing a tile shifts letters: the selected position's letter is displaced and transferred to the partner word
+5. Both words must always be valid English words
+6. Goal: Reach both Target Words (Top and Bottom) within PAR moves
+
+## Levels
+- 12 hand-crafted, solver-verified levels
+- Progressive difficulty (early levels have more tiles, later levels have fewer)
+- Each level has a PAR target number of moves (★ = easy, ★★ = medium, ★★★ = hard)
+- Daily Puzzle mode with a new puzzle each day
+
+## Scoring
+- Complete each level within the PAR moves for a perfect score
+- Fewer moves than PAR still complete the level
+- Daily Puzzle leaderboard
+
+## Valid Moves
+- A move is valid if, after placing the tile, both the Top Word and Bottom Word are in the embedded dictionary
+- The dictionary contains ~12,000+ common 3-6 letter English words
+
+## Dictionary
+- Embedded offline English dictionary with ~12,000+ common 3-6 letter words
+- All words checked against this dictionary for validity
+- No network required
+
+## Winning
+- Complete both Target Words within the PAR moves
+- Level is completed when both words match the target words simultaneously
