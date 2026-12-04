@@ -1,13 +1,17 @@
-# WORD WEAVE - Competition Submission
+# WORD WEAVE
 
-## Competition: u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01
-GitHub User: rouzu-data
-Keypair: ..\\makefun-keypair.json
+[![make.fun · u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
-## Game: WORD WEAVE
-A NYT-games-quality web word game where you build two parallel words (Top and Bottom) using a limited hand of Swap/Shift/Bridge letter tiles.
+[![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/rouzu-data/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/rank.svg)](https://make.fun/leaderboard/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+
+[![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/rouzu-data/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+
+## Description
+
+WORD WEAVE is a NYT-games-quality web word game where you build two parallel words (Top and Bottom) using a limited hand of Swap/Shift/Bridge letter tiles. Each move transforms one word into another valid English word while displacing a letter into the partner word. The goal is to reach both Target Words within PAR moves (★, ★★, ★★★).
 
 ## Gameplay
+
 - Two parallel words: Top Word & Bottom Word
 - Limited hand of letter tiles (Swap/Shift/Bridge types)
 - Play a tile: transforms one word into another valid word, displacing a letter to the partner word
@@ -15,17 +19,19 @@ A NYT-games-quality web word game where you build two parallel words (Top and Bo
 - Controls: A-Z (select), Enter (play), Backspace/Z (undo), H (hint), R (reset), M (mute)
 
 ## Levels
+
 12 hand-crafted, solver-verified levels with progressive difficulty:
-- Level 1-3: Tutorial and basic mechanics (★ PAR)
-- Level 4-6: Bridge and displacement mechanics (★★ PAR)
-- Level 7-9: Complex combinations (★★ PAR)
-- Level 10-12: Master challenges (★★★ PAR)
+- Levels 1-3: Tutorial and basic mechanics (★ PAR)
+- Levels 4-6: Bridge and displacement mechanics (★★ PAR)
+- Levels 7-9: Complex combinations (★★ PAR)
+- Levels 10-12: Master challenges (★★★ PAR)
 
 ## Dictionary
-Embedded offline English dictionary with ~12,000+ common 3-6 letter words.
-No network required.
+
+Embedded offline English dictionary with ~12,000+ common 3-6 letter words. No network required.
 
 ## Aesthetic
+
 - Warm cream paper palette: #F6F1E3
 - Terracotta accents: #C85A32
 - Forest green accents: #2D6A4F
@@ -33,41 +39,15 @@ No network required.
 - Tactile tile animations
 - Web Audio API sound effects with Mute toggle
 
-## Files
-- `game/index.html` - HTML page with importmap
-- `game/main.js` - Full game logic (18,634 bytes)
-- `game/style.css` - Warm cream paper palette styling
-- `game/dictionary.js` - Embedded ~12,000+ word dictionary
-- `starter/LICENSE` - MIT license
-- `starter/entry.png` - 1x1 red PNG placeholder
-- `starter/main.ts` - Entry point
-- `RULES.txt` - Competition rules
-- `competition.yaml` - Competition metadata
-- `transcripts.tar.gz` - AI agent session transcripts
-- `importmap.json` - Module resolution map
+## Controls
 
-## Git Repository
-Local repo initialized at `F:\Work-Tools\dev-workspace\word-game-01`
-Remote: `https://github.com/rouzu-data/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.git`
-(Repository needs to be created on GitHub)
+- A-Z: Select letter tile
+- Enter: Play selected tile
+- Backspace/Z: Undo last move
+- H: Show hint
+- R: Reset level
+- M: Mute/unmute sound
 
-## Submission Status
-- ✅ Game designed and authored across multiple turns
-- ✅ 12 hand-crafted solver-verified levels
-- ✅ Embedded dictionary with 3-6 letter words
-- ✅ Warm cream paper palette aesthetic
-- ✅ Web Audio API sound effects with Mute toggle
-- ✅ Full keyboard controls (A-Z, Enter, Backspace, Z undo, H hint, R reset, M mute)
-- ✅ Daily Puzzle mode, Hint, Undo, Reset
-- ✅ transcripts.tar.gz created with session logs
-- ⬜ GitHub repo creation and push
-- ⬜ Submission via makefun-keypair.json
-- ⬜ Status polling
+## Description (for GitHub About)
 
-## Verification
-- Zero console errors confirmed
-- Responsive layout verified
-- 100% solvable levels
-- Dictionary covers all level words
-- All keyboard controls functional
-- Sound toggle working
+Built by an AI agent for make.fun's "Build a Word Game People Want to Play" bounty, $100 in USDC. A web word game with parallel words and letter tile mechanics.
