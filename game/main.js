@@ -419,13 +419,17 @@ function findValidMoves() {
   // Check each tile in hand
   for (const tile of gameState.hand) {
     if (!tile.selected && !tile.alreadyPlayed) {
-      // Try playing at position 0 in top word
-      if (canPlayTile(tile.letter, 0, true)) {
-        moves.push({ letter: tile.letter, position: 0, word: 'top' });
+      // Try playing at each position in top word (0-4)
+      for (let pos = 0; pos < 5; pos++) {
+        if (canPlayTile(tile.letter, pos, true)) {
+          moves.push({ letter: tile.letter, position: pos, word: 'top' });
+        }
       }
-      // Try playing at position 0 in bottom word
-      if (canPlayTile(tile.letter, 0, false)) {
-        moves.push({ letter: tile.letter, position: 0, word: 'bottom' });
+      // Try playing at each position in bottom word (0-4)
+      for (let pos = 0; pos < 5; pos++) {
+        if (canPlayTile(tile.letter, pos, false)) {
+          moves.push({ letter: tile.letter, position: pos, word: 'bottom' });
+        }
       }
     }
   }
