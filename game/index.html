@@ -1,46 +1,236 @@
 <!DOCTYPE html>
-<html lang="en" importmap="./importmap.json">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WORD WEAVE — a tactile word game with two parallel words and one hand of letter tiles.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c85a32'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23fff8ed' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
   <title>WORD WEAVE</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <!-- Top Word Display -->
-    <div class="word-display top" id="top-word">_____</div>
-    
-    <!-- Bottom Word Display -->
-    <div class="word-display bottom" id="bottom-word">_____</div>
-    
-    <!-- Tile Hand -->
-    <div class="hand" id="hand" role="region" aria-label="Your letter tiles">
-      <button class="hint-btn" aria-label="Show hint (H)" onclick="showHint()">HINT</button>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <div class="brand-text">
+        <h1>WORD WEAVE</h1>
+        <p>Two words, one hand.</p>
+      </div>
     </div>
-    
-    <!-- Target Words -->
-    <div class="targets" id="targets">
-      <div class="target-box">TOP: <span id="target-top">_____</span></div>
-      <div class="target-box">BOT: <span id="target-bottom">_____</span></div>
-    </div>
-    
-    <!-- Controls -->
-    <div class="controls" id="controls">
-      <button class="control-btn" onclick="resetLevel()">RESET</button>
-      <button class="control-btn" onclick="undoMove()">UNDO</button>
-      <button class="control-btn mute-btn" aria-label="Mute sound (M)" onclick="toggleMute()">
-        <span id="mute-icon">🔊</span>
-      </button>
+    <nav class="top-actions" aria-label="Game modes">
+      <button type="button" class="ghost-btn" id="daily-btn"><span class="btn-glyph" aria-hidden="true">◷</span> Daily</button>
+      <button type="button" class="ghost-btn" id="help-btn"><span class="btn-glyph" aria-hidden="true">?</span> How to play</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <section class="board" aria-label="WORD WEAVE board">
+      <div class="statusbar">
+        <div class="stat">
+          <span class="stat-label" id="level-label">LEVEL 1 / 12</span>
+          <span class="stat-sub">hand-crafted</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">PAR</span>
+          <span class="par-stars" id="par-stars">★☆☆</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">MOVES</span>
+          <span class="stat-value" id="moves-count">0 / 3</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="score-value">0</span>
+        </div>
+        <div class="stat stat-combo">
+          <span class="stat-label">COMBO</span>
+          <span class="stat-value combo-value" id="combo-value">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">GOALS</span>
+          <span class="stat-value" id="goal-progress">0 / 2</span>
+        </div>
+      </div>
+
+      <div class="goal-strip">
+        <div class="goal-card" id="goal-top">
+          <span class="goal-label">TOP GOAL</span>
+          <span class="goal-word" id="target-top">COT</span>
+          <span class="goal-check" aria-hidden="true">✓</span>
+        </div>
+        <div class="goal-card" id="goal-bottom">
+          <span class="goal-label">BOTTOM GOAL</span>
+          <span class="goal-word" id="target-bottom">DIG</span>
+          <span class="goal-check" aria-hidden="true">✓</span>
+        </div>
+        <p class="goal-note">Match both words to their goals. Small gold letters show each slot's target.</p>
+      </div>
+
+      <div class="words">
+        <div class="word-block">
+          <div class="word-meta">
+            <span class="row-label row-label-top">TOP WORD</span>
+            <span class="word-note">terracotta thread</span>
+          </div>
+          <div class="word-row" id="top-word" role="group" aria-label="Top word"></div>
+        </div>
+
+        <div class="weave-divider" aria-hidden="true"><span>WEAVE</span></div>
+
+        <div class="word-block">
+          <div class="word-meta">
+            <span class="row-label row-label-bottom">BOTTOM WORD</span>
+            <span class="word-note">forest thread</span>
+          </div>
+          <div class="word-row" id="bottom-word" role="group" aria-label="Bottom word"></div>
+        </div>
+      </div>
+
+      <div class="hand-block">
+        <div class="hand-meta">
+          <span class="row-label">YOUR HAND</span>
+          <span class="hand-note">Displaced letters return here</span>
+        </div>
+        <div class="hand" id="hand" role="group" aria-label="Your letter tiles"></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="control-btn primary" id="hint-btn">Hint <kbd>H</kbd></button>
+        <button type="button" class="control-btn" id="undo-btn">Undo <kbd>Z</kbd></button>
+        <button type="button" class="control-btn" id="reset-btn">Reset <kbd>R</kbd></button>
+        <button type="button" class="icon-btn" id="sound-btn" aria-label="Toggle sound" aria-pressed="false"><span id="sound-icon">🔊</span></button>
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite">Level 1 · First Weave: reach COT and DIG within 3 moves.</div>
+    </section>
+
+    <footer class="footnote">
+      <span><strong>WORD WEAVE</strong> · offline dictionary · 4,628 common words</span>
+      <span class="foot-keys"><kbd>A–Z</kbd> tile <kbd>Enter</kbd> weave <kbd>Z</kbd> undo <kbd>H</kbd> hint <kbd>D</kbd> daily</span>
+    </footer>
+  </main>
+
+  <!-- How to play -->
+  <div class="overlay" id="howto" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+    <div class="modal howto-card">
+      <button type="button" class="modal-close" id="howto-close" aria-label="Close how to play">×</button>
+      <div class="eyebrow">The rules of the weave</div>
+      <h2 id="howto-title">How to play <em>WORD WEAVE</em></h2>
+      <p class="lede">Two parallel words share one hand of tiles. Every letter you place pushes the old letter back into your hand — a small, satisfying weave.</p>
+
+      <div class="howto-grid">
+        <section>
+          <h3>Your goal</h3>
+          <ol class="rule-list">
+            <li><span class="rule-num">1</span><span>Turn the <strong>top</strong> and <strong>bottom</strong> words into their target words at the same time.</span></li>
+            <li><span class="rule-num">2</span><span>Pick a tile, then pick a slot. The new word must be in the dictionary.</span></li>
+            <li><span class="rule-num">3</span><span>The letter you displace drops straight back into your hand, ready for the next move.</span></li>
+            <li><span class="rule-num">4</span><span>Finish within <strong>PAR</strong> to earn all three stars.</span></li>
+          </ol>
+        </section>
+
+        <section>
+          <h3>Controls</h3>
+          <div class="key-grid">
+            <div><kbd>A–Z</kbd><span>Pick a tile</span></div>
+            <div><kbd>Click</kbd><span>Pick a slot</span></div>
+            <div><kbd>Enter</kbd><span>Weave the pair</span></div>
+            <div><kbd>Z</kbd><span>Undo</span></div>
+            <div><kbd>H</kbd><span>Hint</span></div>
+            <div><kbd>R</kbd><span>Reset</span></div>
+            <div><kbd>D</kbd><span>Daily puzzle</span></div>
+            <div><kbd>M</kbd><span>Mute</span></div>
+          </div>
+        </section>
+
+        <section class="howto-wide">
+          <h3>Scoring</h3>
+          <div class="score-chips">
+            <span>Valid word <strong>+40</strong></span>
+            <span>Combo step <strong>+10</strong></span>
+            <span>PAR bonus <strong>+60 per move saved</strong></span>
+            <span>Star bonus <strong>+150 per ★</strong></span>
+          </div>
+        </section>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="control-btn primary" id="howto-start">Start weaving</button>
+        <span class="modal-note">12 levels · daily puzzle · no network needed</span>
+      </div>
     </div>
   </div>
-  
-  <script type="importmap">
-  {
-    "imports": {}
-  }
-  </script>
-  
-  <script type="module" src="main.js"></script>
+
+  <!-- Round complete -->
+  <div class="overlay" id="complete" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+    <div class="modal complete-card">
+      <div class="eyebrow">The weave holds</div>
+      <h2 id="complete-title">LEVEL COMPLETE</h2>
+      <div class="stars" id="complete-stars" aria-label="Star rating"></div>
+      <p class="complete-sub" id="complete-sub">Solved in 2 moves · PAR 3</p>
+
+      <div class="complete-grid">
+        <section>
+          <h3>Words found</h3>
+          <div class="complete-words" id="complete-words"></div>
+        </section>
+        <section>
+          <h3>Score breakdown</h3>
+          <div class="score-breakdown" id="score-breakdown"></div>
+        </section>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="control-btn primary" id="next-btn">Next level</button>
+        <button type="button" class="control-btn" id="replay-btn">Replay round</button>
+        <button type="button" class="ghost-btn" id="complete-stats">Daily stats</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily puzzle -->
+  <div class="overlay" id="daily" role="dialog" aria-modal="true" aria-labelledby="daily-title">
+    <div class="modal daily-card">
+      <button type="button" class="modal-close" id="daily-close" aria-label="Close daily puzzle">×</button>
+
+      <div class="daily-head">
+        <div>
+          <div class="eyebrow">A fresh weave every day</div>
+          <h2 id="daily-title">DAILY WEAVE</h2>
+          <p class="daily-date" id="daily-date">Saturday, December 5, 2026</p>
+          <p class="daily-number" id="daily-number">PUZZLE #0 · 3 LETTERS · PAR 3</p>
+        </div>
+        <div class="daily-calendar" aria-hidden="true">
+          <span class="calendar-top" id="daily-cal-month">DEC</span>
+          <span class="calendar-day" id="daily-cal-day">05</span>
+        </div>
+      </div>
+
+      <div class="daily-today" id="daily-today-status"><span class="status-dot"></span> Today's weave is still open.</div>
+
+      <div class="daily-stats" id="daily-stats"></div>
+
+      <div class="daily-lower">
+        <section class="daily-week">
+          <h3>This week</h3>
+          <div class="day-dots" id="daily-dots"></div>
+        </section>
+        <section class="daily-preview-wrap">
+          <h3>Today's weave</h3>
+          <div class="daily-preview" id="daily-preview"></div>
+        </section>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="control-btn primary" id="daily-play">Play today's weave</button>
+        <span class="modal-note">One new pair of words every day.</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>

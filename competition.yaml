@@ -1,9 +1,9 @@
 version: 1
 competition: slug: u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01
 title: WORD WEAVE
-summary: Build two parallel words with swap/shift/bridge letter tiles to reach target words
+summary: Build two parallel words with a shared hand of letter tiles to reach target words
 description: |
-  WORD WEAVE is a tactile web word game where you build two parallel words (Top and Bottom) using a limited hand of Swap/Shift/Bridge letter tiles. Each move transforms one word into another valid English word while displacing a letter into the partner word. Solve 12 hand-crafted levels, aiming to reach both Target Words within PAR moves (★, ★★, ★★★). Warm cream paper palette, crisp serif headlines, and terracotta & forest green accents. With an embedded dictionary of 12,000+ common words, Daily Puzzle mode, Hint, Undo, Reset, and full keyboard controls.
+  WORD WEAVE is a tactile web word game where you build two parallel words (Top and Bottom) using a limited hand of letter tiles. Each move transforms one word into another valid English word while the displaced letter drops back into your hand. Solve 12 hand-crafted levels, aiming to reach both Target Words within PAR moves (★, ★★, ★★★). Warm cream paper palette, crisp serif headlines, and terracotta & forest green accents. With an embedded dictionary of 4,628 common words, Daily Puzzle mode, Hint, Undo, Reset, and full keyboard controls.
 
 category: Word
 skills:

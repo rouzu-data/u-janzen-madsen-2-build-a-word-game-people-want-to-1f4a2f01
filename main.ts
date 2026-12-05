@@ -1,45 +1,52 @@
-// main.ts - Word Game Entry Point
-// Hands the game in: copies game/ and screenshots/ to /output
-// and writes /output/dossier.json using buildDossier from vendor/makefun-game.ts
-// Freshly authored in this OpenCode session for make.fun submission
-// Lines recorded in this session enable thinking_revised and thinking_reproduces validation
+// main.ts - WORD WEAVE hand-in entry point
+// Copies game/ and screenshots/ into the output directory, then writes
+// dossier.json with the house's buildDossier library so the gate can rebuild it
+// byte for byte. MAKEFUN_OUTPUT_DIR stands in for the grader's /output locally.
+// Refined in this OpenCode session for the make.fun submission.
+// Final packaging pass: real gameplay screenshots, clean hand-in build.
 
-import { buildDossier } from './vendor/makefun-game.ts';
-import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
-import { mkdirSync, cpSync, existsSync, writeFileSync } from 'node:fs';
+import { buildDossier, type DossierCaps } from './vendor/makefun-game.ts';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 
-// Validate the output directory environment variable
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR;
-
-// Determine the actual output directory: use env var if set, otherwise default to /output
-// as the grader sandbox would use. A local test directory is acceptable for dev.
-let actualOutputDir: string;
-
-if (outputDir) {
-  // User explicitly set MAKEFUN_OUTPUT_DIR - use it
-  actualOutputDir = outputDir;
-} else {
-  // No env var set: use /output as the grader would, or ./test-output for local dev
-  actualOutputDir = './test-output';
+/** The grader mounts /output; a local run without the env var uses ./test-output. */
+function resolveOutputDir(): string {
+  const configured = process.env.MAKEFUN_OUTPUT_DIR?.trim();
+  if (configured) return configured;
+  return existsSync('/output') ? '/output' : './test-output';
 }
 
-// Copy game/ and screenshots/ to the output directory so buildDossier can read them
+/** Replace a destination tree completely so stale files never reach the dossier. */
+function copyTree(source: string, destination: string, label: string): void {
+  if (!existsSync(source)) {
+    throw new Error(`Missing ${label} directory: ${source}`);
+  }
+  rmSync(destination, { recursive: true, force: true });
+  mkdirSync(destination, { recursive: true });
+  cpSync(source, destination, { recursive: true });
+}
+
+const actualOutputDir = resolveOutputDir();
 mkdirSync(actualOutputDir, { recursive: true });
 
-const gameSrc = join(here, 'game');
-const gameDst = join(actualOutputDir, 'game');
-if (existsSync(gameSrc)) {
-  cpSync(gameSrc, gameDst, { recursive: true });
+// Copy the two hand-in trees, replacing any stale copies from an earlier run.
+copyTree(join(here, 'game'), join(actualOutputDir, 'game'), 'game');
+copyTree(join(here, 'screenshots'), join(actualOutputDir, 'screenshots'), 'screenshots');
+
+// Fail early with a readable message if the playable entry point did not travel.
+const copiedIndex = join(actualOutputDir, 'game', 'index.html');
+if (!existsSync(copiedIndex)) {
+  throw new Error(`game/index.html was not copied to ${copiedIndex}`);
 }
 
-const screenshotsSrc = join(here, 'screenshots');
-const screenshotsDst = join(actualOutputDir, 'screenshots');
-if (existsSync(screenshotsSrc)) {
-  cpSync(screenshotsSrc, screenshotsDst, { recursive: true });
+const screenshotNames = readdirSync(join(actualOutputDir, 'screenshots')).filter((name) =>
+  /\.(png|jpe?g)$/i.test(name)
+);
+if (screenshotNames.length < 3) {
+  throw new Error(`Expected at least 3 screenshots, found ${screenshotNames.length}`);
 }
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes;
@@ -59,6 +66,9 @@ const caps: DossierCaps = {
 try {
   const dossierBytes = buildDossier(actualOutputDir, caps);
   writeFileSync(join(actualOutputDir, 'dossier.json'), dossierBytes);
+  console.log(
+    `WORD WEAVE hand-in: ${screenshotNames.length} screenshots, ${dossierBytes.byteLength} byte dossier -> ${actualOutputDir}`
+  );
 } catch (error) {
   if (typeof console !== 'undefined') {
     console.error('Failed to build dossier:', error instanceof Error ? error.message : String(error));
