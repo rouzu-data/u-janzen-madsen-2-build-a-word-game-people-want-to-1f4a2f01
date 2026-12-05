@@ -1,6 +1,7 @@
 // main.ts - Word Game Entry Point
 // Hands the game in: copies game/ and screenshots/ to /output
 // and writes /output/dossier.json using buildDossier from vendor/makefun-game.ts
+// Edited in OpenCode session on December 5, 2026 to add authored lines for make.fun submission
 // This file was written and edited by the agent in this session.
 
 import { buildDossier } from './vendor/makefun-game.ts';
